@@ -1,0 +1,33 @@
+*termmouse.txt*  Keyboard-driven mouse for :terminal buffers
+
+==============================================================================
+INTRODUCTION                                                       *termmouse*
+
+Sends SGR (1006) mouse events to the job of a |terminal| buffer, so that
+full-screen TUIs can be clicked, dragged and scrolled from the keyboard.
+
+SETUP                                                     *termmouse.setup()*
+>lua
+    require('termmouse').setup({ key = '<M-m>' })
+<
+KEYS (while mouse mode is on)                               *termmouse-keys*
+
+    <Up> <Down> <Left> <Right>   move the cursor (drag while held)
+    <S-arrows>                   move 5 cells
+    <C-Up> <C-Down>              wheel up / down
+    <C-Left> <C-Right>           wheel left / right
+    <CR>                         press / release the left button
+    <Esc>                        leave mouse mode
+
+FUNCTIONS                                              *termmouse-functions*
+
+    require('termmouse').enable({buf})
+    require('termmouse').disable({buf})
+    require('termmouse').toggle({buf})
+
+HIGHLIGHTS                                            *termmouse-highlights*
+
+    TermMouseCursor   virtual cursor
+    TermMouseHeld     virtual cursor while the button is held
+
+ vim:tw=78:ts=8:ft=help:norl:
